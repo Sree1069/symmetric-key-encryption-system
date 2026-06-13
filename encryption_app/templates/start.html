@@ -1,0 +1,317 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cryptography System</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial;
+        background: #f4f6fb;
+    }
+
+    /* 🔝 Header Image */
+    .top-bar img {
+        width: 100%;
+        height: 550px;
+        object-fit: cover;
+        padding-top: 30px;
+        padding-bottom: 50px;
+    }
+     
+
+/* Header container */
+.top-bar {
+    position: relative;
+}
+
+/* Header image */
+.top-bar img {
+    width: 100%;
+    height: 550px;
+    object-fit: cover;
+}
+
+/* Overlay for clarity */
+.header-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5); /* semi-transparent dark layer */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.header-overlay h1 {
+    font-size: 48px;
+    margin: 0;
+}
+
+.header-overlay p {
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+    /* Section Title */
+    h2 {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    /* 📊 Cards Layout */
+    .card-container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr); /* FIXED 4 PER ROW */
+        gap: 20px;
+        padding: 20px 50px;
+    }
+
+    /* Card Style */
+    .card {
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        font-weight: bold;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+    .card img {
+        margin-bottom: 10px;
+    }
+
+    .card:hover {
+        transform: scale(1.05);
+    }
+
+    /* Colors */
+    .aes { background: #f9e79f; }
+    .des { background: #f5cba7; }
+    .tdes { background: #a9dfbf; }
+    .twofish { background: #d4efdf; }
+    .blowfish { background: #aed6f1; }
+    .rc6 { background: #d7bde2; }
+    .serpent { background: #fadbd8; }
+    .mars { background: #f6ddcc; }
+
+    /* 📄 Details Section */
+    .details-box {
+        margin: 30px 50px;
+        padding: 20px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        min-height: 150px;
+    }
+
+    /* ⚙️ Working Section */
+    .working {
+        padding: 40px;
+        text-align: center;
+    }
+
+    .working img {
+        width: 70%;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .start-btn {
+        margin-top: 20px;
+        padding: 12px 25px;
+        background: green;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    .start-btn:hover {
+        background: darkgreen;
+    }
+
+    /* 🔻 Footer */
+    .footer {
+        background: #0a1f44;
+        color: white;
+        text-align: center;
+        padding: 15px;
+        margin-top: 30px;
+    }
+
+    /* 📱 Responsive */
+    @media(max-width: 900px){
+        .card-container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- 🔝 Header -->
+   <div class="top-bar">
+    <img src="{% static 'images/main.jpeg' %}" alt="Cryptography Banner">
+    <div class="header-overlay">
+        <h1>Cryptography System</h1>
+        <p>Explore Symmetric Encryption Algorithms</p>
+    </div>
+</div>
+
+<!-- 📊 Algorithms -->
+<h2>Types of Symmetric Encryption Algorithms</h2>
+
+<div class="card-container">
+
+    <!-- Row 1 -->
+    <div class="card aes" onclick="showAlgo('aes')">
+        <img src="https://cdn-icons-png.flaticon.com/512/3064/3064197.png" width="40">
+        AES
+    </div>
+
+    <div class="card des" onclick="showAlgo('des')">
+        <img src="https://cdn-icons-png.flaticon.com/512/1006/1006771.png" width="40">
+        DES
+    </div>
+
+    <div class="card tdes" onclick="showAlgo('tdes')">
+        Triple DES
+    </div>
+
+    <div class="card blowfish" onclick="showAlgo('blowfish')">
+        Blowfish
+    </div>
+
+    <!-- Row 2 -->
+    <div class="card twofish" onclick="showAlgo('twofish')">
+        Twofish
+    </div>
+
+    <div class="card rc6" onclick="showAlgo('rc6')">
+        RC6
+    </div>
+
+    <div class="card serpent" onclick="showAlgo('serpent')">
+        Serpent
+    </div>
+
+    <div class="card mars" onclick="showAlgo('mars')">
+        MARS
+    </div>
+
+</div>
+
+<!-- 📄 DETAILS BELOW CARDS -->
+<div id="algoDetails" class="details-box">
+    <h3>Click any algorithm to see details</h3>
+</div>
+
+<script>
+function showAlgo(algo) {
+    let content = "";
+
+    if (algo === "aes") {
+        content = `
+        <h3>AES</h3>
+        <p><b>Working:</b> Uses substitution & permutation rounds.</p>
+        <p><b>Key:</b> 128/192/256 bits</p>
+        <p><b>Security:</b> Very High</p>
+        <p><b>Comparison:</b> Best modern standard (better than DES, 3DES)</p>
+        `;
+    }
+
+    else if (algo === "des") {
+        content = `
+        <h3>DES</h3>
+        <p><b>Working:</b> Feistel structure (16 rounds)</p>
+        <p><b>Key:</b> 56 bits</p>
+        <p><b>Security:</b> Weak</p>
+        <p><b>Comparison:</b> Replaced by AES</p>
+        `;
+    }
+
+    else if (algo === "tdes") {
+        content = `
+        <h3>Triple DES</h3>
+        <p><b>Working:</b> Applies DES three times</p>
+        <p><b>Security:</b> Medium</p>
+        <p><b>Comparison:</b> Safer than DES but slower than AES</p>
+        `;
+    }
+
+    else if (algo === "blowfish") {
+        content = `
+        <h3>Blowfish</h3>
+        <p><b>Working:</b> Feistel network</p>
+        <p><b>Key:</b> 32–448 bits</p>
+        <p><b>Comparison:</b> Faster than DES</p>
+        `;
+    }
+
+    else if (algo === "twofish") {
+        content = `
+        <h3>Twofish</h3>
+        <p><b>Working:</b> Advanced Feistel cipher</p>
+        <p><b>Comparison:</b> Similar to AES</p>
+        `;
+    }
+
+    else if (algo === "rc6") {
+        content = `
+        <h3>RC6</h3>
+        <p><b>Working:</b> Data-dependent rotations</p>
+        <p><b>Comparison:</b> Fast and secure</p>
+        `;
+    }
+
+    else if (algo === "serpent") {
+        content = `
+        <h3>Serpent</h3>
+        <p><b>Working:</b> Uses S-boxes</p>
+        <p><b>Comparison:</b> Very secure but slower</p>
+        `;
+    }
+
+    else if (algo === "mars") {
+        content = `
+        <h3>MARS</h3>
+        <p><b>Working:</b> Hybrid cipher</p>
+        <p><b>Comparison:</b> Complex but strong</p>
+        `;
+    }
+
+    document.getElementById("algoDetails").innerHTML = content;
+}
+</script>
+
+<!-- ⚙️ Working Section -->
+<div class="working">
+    <h2>Working Process</h2>
+    <img src="{% static 'images/working.jpeg' %}">
+    
+    <br>
+    <a href="/encrypt/">
+        <button class="start-btn">🚀 Start Encryption</button>
+    </a>
+</div>
+
+<!-- 🔻 Footer -->
+<div class="footer">
+    <p>© 2026 Cryptography Project</p>
+</div>
+
+</body>
+</html>

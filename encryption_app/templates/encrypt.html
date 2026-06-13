@@ -1,0 +1,13 @@
+<h2>Encryption Tool</h2>
+
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit</button>
+</form>
+
+{% if result %}
+    <h3>Result:</h3>
+    <p>{{ result }}</p>
+{% endif %}

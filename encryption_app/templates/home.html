@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Encryption System</title>
+
+```
+<style>
+    body {
+        font-family: Arial;
+        background: linear-gradient(to right, #1e3c72, #2a5298);
+        text-align: center;
+        color: white;
+        padding: 40px;
+    }
+
+    .box {
+        background: white;
+        color: black;
+        padding: 25px;
+        border-radius: 10px;
+        width: 400px;
+        margin: auto;
+    }
+
+    input, select {
+        width: 90%;
+        padding: 10px;
+        margin: 10px;
+    }
+
+    button {
+        padding: 10px 15px;
+        margin: 10px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+    }
+
+    .encrypt {
+        background: green;
+        color: white;
+    }
+
+    .decrypt {
+        background: red;
+        color: white;
+    }
+
+    .result {
+        margin-top: 20px;
+        background: #eee;
+        padding: 10px;
+        border-radius: 5px;
+        word-wrap: break-word;
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+```
+<h1>🔐 Encryption System</h1>
+
+<div class="box">
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="text" placeholder="Enter text" value="{{ text }}"><br>
+
+        <input type="text" name="key" placeholder="Enter key" value="{{ key }}"><br>
+
+        <select name="algorithm">
+            <option value="">Select Algorithm</option>
+            <option value="aes" {% if algorithm == "aes" %}selected{% endif %}>AES</option>
+            <option value="des" {% if algorithm == "des" %}selected{% endif %}>DES</option>
+            <option value="tdes" {% if algorithm == "tdes" %}selected{% endif %}>Triple DES</option>
+            <option value="blowfish" {% if algorithm == "blowfish" %}selected{% endif %}>Blowfish</option>
+            <option value="twofish" {% if algorithm == "twofish" %}selected{% endif %}>Twofish</option>
+            <option value="rc6" {% if algorithm == "rc6" %}selected{% endif %}>RC6</option>
+            <option value="serpent" {% if algorithm == "serpent" %}selected{% endif %}>Serpent</option>
+            <option value="mars" {% if algorithm == "mars" %}selected{% endif %}>MARS</option>
+        </select><br>
+
+        <button type="submit" name="action" value="encrypt" class="encrypt">
+            Encrypt
+        </button>
+
+        <button type="submit" name="action" value="decrypt" class="decrypt">
+            Decrypt
+        </button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <strong>Result:</strong><br>
+        {{ result }}
+    </div>
+    {% endif %}
+</div>
+```
+
+</body>
+</html>
